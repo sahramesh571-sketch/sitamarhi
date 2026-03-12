@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#ff6b35">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sitamarhi SuperMart">
+<title>Sitamarhi SuperMart</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Hind',sans-serif;background:#f7f3ee;max-width:480px;margin:0 auto;min-height:100vh}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:56px;background:linear-gradient(135deg,#ff6b35,#ff9800);position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,0.2)}
+.nav-logo{font-family:'Baloo 2',cursive;font-size:18px;font-weight:800;color:white}
+.nav-sub{font-size:10px;opacity:0.85;color:white;font-weight:400}
+.nav-btns{display:flex;gap:6px}
+.nbtn{padding:5px 10px;border-radius:15px;border:2px solid white;background:transparent;color:white;font-size:11px;font-weight:700;cursor:pointer}
+.nbtn.solid{background:white;color:#ff6b35;border-color:white}
+.banner{padding:24px 16px 36px;background:linear-gradient(135deg,#ff6b35,#ff9800);text-align:center}
+.banner h1{font-family:'Baloo 2',cursive;font-size:26px;font-weight:800;color:white;text-shadow:0 2px 8px rgba(0,0,0,0.3)}
+.banner p{color:rgba(255,255,255,0.9);font-size:14px;margin-top:4px}
+.banner-badge{display:inline-block;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.5);padding:4px 14px;border-radius:20px;color:white;font-size:12px;margin-top:10px}
+.search-wrap{padding:0 16px;margin-top:-18px;margin-bottom:16px}
+.search-bar{background:white;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 20px rgba(0,0,0,0.1)}
+.search-bar input{flex:1;border:none;outline:none;font-size:15px;font-family:'Hind',sans-serif}
+.sec-title{font-family:'Baloo 2',cursive;font-size:17px;font-weight:700;padding:0 16px;margin-bottom:10px;color:#333}
+.cats{display:flex;gap:10px;padding:0 16px 16px;overflow-x:auto;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:68px;cursor:pointer;transition:transform 0.2s}
+.cat:hover{transform:scale(1.08)}
+.cat-icon{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;background:#f0f0f0;box-shadow:0 3px 10px rgba(0,0,0,0.08)}
+.cat-icon.active{background:linear-gradient(135deg,#ff6b35,#ff9800)}
+.cat-label{font-size:11px;font-weight:600;color:#555;text-align:center}
+.cat-label.active{color:#ff6b35}
+.shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px 80px}
+.shop-card{background:white;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.08);cursor:pointer;transition:transform 0.2s,box-shadow 0.2s}
+.shop-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.12)}
+.shop-img{height:75px;display:flex;align-items:center;justify-content:center;font-size:34px;background:linear-gradient(135deg,#ff6b3522,#ff980022)}
+.shop-info{padding:10px}
+.shop-name{font-family:'Baloo 2',cursive;font-weight:700;font-size:13px;line-height:1.2;color:#222}
+.shop-area{font-size:11px;color:#888;margin-top:2px}
+.open-badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:10px;background:#e8f5e9;color:#2e7d32;font-weight:700;margin-top:5px}
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;display:none;align-items:flex-end}
+.overlay.show{display:flex}
+.modal{background:white;width:100%;border-radius:24px 24px 0 0;padding:20px 16px;max-height:75vh;overflow-y:auto;animation:slideUp 0.3s}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.modal-title{font-family:'Baloo 2',cursive;font-size:19px;font-weight:800;color:#222}
+.close-btn{width:30px;height:30px;border-radius:50%;background:#f5f5f5;border:none;font-size:16px;cursor:pointer}
+.prod-item{display:flex;align-items:center;justify-content:space-between;padding:12px;background:#f9f9f9;border-radius:12px;margin-bottom:8px}
+.prod-left{display:flex;align-items:center;gap:10px}
+.prod-emoji{font-size:26px}
+.prod-name{font-weight:600;font-size:14px;color:#333}
+.prod-price{font-family:'Baloo 2',cursive;font-weight:700;font-size:16px;color:#ff6b35}
+.add-btn{padding:6px 14px;border-radius:16px;border:none;background:linear-gradient(135deg,#ff6b35,#ff9800);color:white;font-weight:700;font-size:12px;cursor:pointer}
+.modal-btns{display:flex;gap:10px;margin-top:14px}
+.modal-btn{flex:1;padding:12px;border-radius:12px;border:none;font-weight:700;font-size:14px;cursor:pointer}
+.modal-btn.call{background:#f0f0f0;color:#333}
+.modal-btn.order{background:linear-gradient(135deg,#ff6b35,#ff9800);color:white}
+/* AUTH */
+.page{position:fixed;inset:0;background:#f7f3ee;z-index:300;overflow-y:auto;display:none;max-width:480px;margin:0 auto}
+.page.show{display:block}
+.page-inner{padding:20px}
+.back-btn{background:none;border:none;font-size:22px;cursor:pointer;margin-bottom:16px;display:flex;align-items:center;gap:8px;color:#666;font-family:'Hind',sans-serif;font-size:14px;font-weight:600}
+.auth-card{background:white;border-radius:20px;padding:24px 20px;box-shadow:0 4px 20px rgba(0,0,0,0.08)}
+.auth-title{font-family:'Baloo 2',cursive;font-size:22px;font-weight:800;color:#ff6b35;text-align:center;margin-bottom:4px}
+.auth-sub{text-align:center;color:#888;font-size:13px;margin-bottom:20px}
+.inp-grp{margin-bottom:12px}
+.inp-grp label{font-size:13px;font-weight:600;color:#555;display:block;margin-bottom:4px}
+.inp-grp input,.inp-grp select{width:100%;padding:10px 14px;border:2px solid #eee;border-radius:10px;font-size:14px;font-family:'Hind',sans-serif;outline:none;transition:border 0.2s}
+.inp-grp input:focus,.inp-grp select:focus{border-color:#ff6b35}
+.sub-btn{width:100%;padding:13px;border-radius:12px;border:none;background:linear-gradient(135deg,#ff6b35,#ff9800);color:white;font-family:'Baloo 2',cursive;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px}
+.pay-box{background:#fff8e1;border:2px dashed #ffc107;border-radius:12px;padding:14px;text-align:center;margin:12px 0}
+.pay-box p{font-size:13px;color:#555}
+.pay-box strong{font-size:24px;color:#e65100;font-family:'Baloo 2',cursive;display:block;margin:4px 0}
+.switch-link{text-align:center;margin-top:14px;font-size:13px;color:#888}
+.switch-link span{color:#ff6b35;font-weight:700;cursor:pointer}
+/* VENDOR DASH */
+.dash-hdr{background:white;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,0.06)}
+.dash-name{font-family:'Baloo 2',cursive;font-size:19px;font-weight:800;color:#222}
+.status-pill{display:inline-block;padding:3px 12px;border-radius:20px;font-size:12px;font-weight:700;margin-top:6px}
+.status-active{background:#e8f5e9;color:#2e7d32}
+.status-pending{background:#fff3e0;color:#e65100}
+.status-inactive{background:#f3f4f6;color:#666}
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+.stat{background:white;border-radius:14px;padding:14px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.06)}
+.stat-num{font-family:'Baloo 2',cursive;font-size:24px;font-weight:800;color:#ff6b35}
+.stat-lbl{font-size:11px;color:#888}
+.form-card{background:white;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,0.06);margin-bottom:12px}
+.form-title{font-family:'Baloo 2',cursive;font-weight:700;font-size:15px;margin-bottom:12px;color:#333}
+.emoji-picker{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.emoji-opt{font-size:22px;cursor:pointer;padding:4px;border-radius:8px;border:2px solid transparent;transition:all 0.2s}
+.emoji-opt.selected{border-color:#ff6b35;background:#fff3e0}
+/* ADMIN */
+.admin-topbar{background:linear-gradient(135deg,#1a237e,#283593);padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
+.admin-topbar-title{font-family:'Baloo 2',cursive;color:white;font-size:18px;font-weight:800}
+.admin-tabs{display:flex;background:#f0f0f0;border-radius:12px;padding:4px;margin:12px 0}
+.admin-tab{flex:1;padding:8px;text-align:center;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;color:#888;border:none;background:transparent}
+.admin-tab.active{background:white;color:#1a237e;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+.big-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.big-stat{background:white;border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,0.06);text-align:center}
+.big-stat-num{font-family:'Baloo 2',cursive;font-size:28px;font-weight:800}
+.big-stat-lbl{font-size:12px;color:#888;margin-top:2px}
+.vendor-row{background:white;border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 2px 10px rgba(0,0,0,0.06)}
+.vendor-row-name{font-family:'Baloo 2',cursive;font-weight:700;font-size:15px;color:#222}
+.vendor-row-info{font-size:12px;color:#888;margin-top:2px}
+.row-btns{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.rbtn{padding:6px 12px;border-radius:8px;border:none;font-size:12px;font-weight:700;cursor:pointer}
+.rbtn-green{background:#e8f5e9;color:#2e7d32}
+.rbtn-red{background:#fce4ec;color:#c62828}
+.rbtn-gray{background:#f3f4f6;color:#666}
+/* THEME */
+.theme-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.theme-swatch{height:40px;border-radius:10px;cursor:pointer;transition:transform 0.2s;display:flex;align-items:center;justify-content:center;color:white;font-size:14px}
+.theme-swatch:hover{transform:scale(1.1)}
+.theme-swatch.sel{outline:3px solid #333;outline-offset:2px}
+/* BOTTOM NAV */
+.bnav{position:fixed;bottom:0;left:0;right:0;height:58px;background:white;display:flex;box-shadow:0 -2px 12px rgba(0,0,0,0.08);z-index:100;max-width:480px;margin:0 auto}
+.bnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;font-size:10px;font-weight:600;color:#aaa;border:none;background:transparent}
+.bnav-btn.active{color:#ff6b35}
+.bnav-icon{font-size:20px}
+/* TOAST */
+.toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#333;color:white;padding:10px 20px;border-radius:20px;font-size:13px;font-weight:600;z-index:999;animation:fadeIn 0.3s;white-space:nowrap}
+@keyframes fadeIn{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+.empty{text-align:center;padding:30px 20px;color:#aaa}
+.empty-icon{font-size:40px;margin-bottom:8px}
+.warn-box{background:#fff3e0;border:2px solid #ff9800;border-radius:10px;padding:10px 14px;font-size:13px;color:#e65100;margin-top:8px}
+</style>
+</head>
+<body>
+
+<!-- ═══ HOME PAGE ═══ -->
+<div id="home-page">
+  <nav class="nav">
+    <div>
+      <div class="nav-logo">🛍️ Sitamarhi SuperMart</div>
+      <div class="nav-sub">आपका अपना डिजिटल बाज़ार</div>
+    </div>
+    <div class="nav-btns">
+      <button class="nbtn" onclick="showPage('vendor-page')">🏪 दुकान</button>
+      <button class="nbtn solid" onclick="showPage('admin-page')">⚙️ Admin</button>
+    </div>
+  </nav>
+
+  <div class="banner" id="main-banner">
+    <div style="font-size:11px;opacity:0.8;margin-bottom:4px">📍 सीतामढ़ी, बिहार</div>
+    <h1 id="banner-text">🎉 सीतामढ़ी उत्सव सेल!</h1>
+    <p id="banner-sub">सभी दुकानों पर भारी छूट</p>
+    <div class="banner-badge" id="shop-count-badge">🏪 0 दुकानें LIVE</div>
+  </div>
+
+  <div class="search-wrap">
+    <div class="search-bar">
+      <span>🔍</span>
+      <input type="text" placeholder="दुकान या एरिया खोजें..." id="search-input" oninput="filterShops()">
+    </div>
+  </div>
+
+  <div class="sec-title">📦 Category चुनें</div>
+  <div class="cats" id="cat-bar">
+    <div class="cat" onclick="filterCat('All')">
+      <div class="cat-icon active" id="cat-All">🏪</div>
+      <div class="cat-label active">सब</div>
+    </div>
+    <div class="cat" onclick="filterCat('Kirana')">
+      <div class="cat-icon" id="cat-Kirana">🛒</div>
+      <div class="cat-label">Kirana</div>
+    </div>
+    <div class="cat" onclick="filterCat('Electronics')">
+      <div class="cat-icon" id="cat-Electronics">⚡</div>
+      <div class="cat-label">Electronics</div>
+    </div>
+    <div class="cat" onclick="filterCat('Fashion')">
+      <div class="cat-icon" id="cat-Fashion">👗</div>
+      <div class="cat-label">Fashion</div>
+    </div>
+    <div class="cat" onclick="filterCat('Mithai')">
+      <div class="cat-icon" id="cat-Mithai">🍬</div>
+      <div class="cat-label">Mithai</div>
+    </div>
+    <div class="cat" onclick="filterCat('Medicine')">
+      <div class="cat-icon" id="cat-Medicine">💊</div>
+      <div class="cat-label">Medicine</div>
+    </div>
+    <div class="cat" onclick="filterCat('Vegetables')">
+      <div class="cat-icon" id="cat-Vegetables">🥦</div>
+      <div class="cat-label">Sabzi</div>
+    </div>
+  </div>
+
+  <div class="sec-title">🏪 दुकानें</div>
+  <div class="shop-grid" id="shop-grid"></div>
+
+  <div class="bnav">
+    <button class="bnav-btn active"><span class="bnav-icon">🏠</span>होम</button>
+    <button class="bnav-btn" onclick="showPage('vendor-page')"><span class="bnav-icon">🏪</span>दुकानदार</button>
+    <button class="bnav-btn" onclick="showPage('admin-page')"><span class="bnav-icon">⚙️</span>Admin</button>
+  </div>
+</div>
+
+<!-- SHOP MODAL -->
+<div class="overlay" id="shop-modal" onclick="closeModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-hdr">
+      <div>
+        <div class="modal-title" id="modal-shop-name"></div>
+        <div style="font-size:12px;color:#888" id="modal-shop-info"></div>
+      </div>
+      <button class="close-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modal-products"></div>
+    <div class="modal-btns">
+      <button class="modal-btn call" id="modal-call-btn">📞 Call करें</button>
+      <button class="modal-btn order" onclick="showToast('🛒 Order की जानकारी के लिए Call करें!')">🛒 Order</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ VENDOR PAGE ═══ -->
+<div class="page" id="vendor-page">
+  <div class="page-inner">
+    <button class="back-btn" onclick="showPage('home')">← वापस जाएं</button>
+    <!-- Vendor Login -->
+    <div id="vendor-login-section">
+      <div class="auth-card">
+        <div class="auth-title">🏪 दुकानदार Login</div>
+        <div class="auth-sub">अपने मोबाइल नंबर से login करें</div>
+        <div class="inp-grp"><label>मोबाइल नंबर</label><input type="tel" id="login-phone" placeholder="10 अंक का नंबर"></div>
+        <button class="sub-btn" onclick="vendorLogin()">🔑 Login करें</button>
+        <div class="switch-link">नई दुकान? <span onclick="showSection('vendor-register-section')">रजिस्टर करें (₹50)</span></div>
+      </div>
+    </div>
+    <!-- Vendor Register -->
+    <div id="vendor-register-section" style="display:none">
+      <div class="auth-card">
+        <div class="auth-title">✨ दुकान रजिस्टर करें</div>
+        <div class="auth-sub">Sitamarhi SuperMart पर अपनी दुकान दिखाएं</div>
+        <div class="inp-grp"><label>दुकान का नाम</label><input id="reg-shopname" placeholder="जैसे: Ramesh Kirana Store"></div>
+        <div class="inp-grp"><label>मालिक का नाम</label><input id="reg-owner" placeholder="आपका पूरा नाम"></div>
+        <div class="inp-grp"><label>मोबाइल नंबर</label><input id="reg-phone" type="tel" placeholder="10 अंक का नंबर"></div>
+        <div class="inp-grp"><label>इलाका/चौक</label>
+          <select id="reg-area">
+            <option value="">-- इलाका चुनें --</option>
+            <option>Mehsaul Chowk</option><option>Azad Chowk</option>
+            <option>Station Road</option><option>Riga Road</option>
+            <option>Dumra Road</option><option>Bypass Road</option>
+            <option>Bazar Samiti</option><option>Court Road</option>
+          </select>
+        </div>
+        <div class="inp-grp"><label>Category</label>
+          <select id="reg-cat">
+            <option value="">-- Category चुनें --</option>
+            <option>Kirana</option><option>Electronics</option><option>Fashion</option>
+            <option>Mithai</option><option>Medicine</option><option>Vegetables</option>
+            <option>Furniture</option><option>Salon</option>
+          </select>
+        </div>
+        <div class="pay-box">
+          <p>एक बार की रजिस्ट्रेशन फीस</p>
+          <strong>₹50</strong>
+          <p style="font-size:11px;margin-top:4px">UPI: <b>sitamarhi@upi</b> पर भेजें</p>
+        </div>
+        <button class="sub-btn" onclick="vendorRegister()">✅ रजिस्टर करें</button>
+        <div class="switch-link">पहले से खाता है? <span onclick="showSection('vendor-login-section')">Login करें</span></div>
+      </div>
+    </div>
+    <!-- Vendor Dashboard -->
+    <div id="vendor-dash-section" style="display:none">
+      <div class="dash-hdr">
+        <div class="dash-name" id="dash-shop-name">दुकान का नाम</div>
+        <div style="font-size:13px;color:#888;margin-top:2px" id="dash-owner-info">मालिक · इलाका</div>
+        <div class="status-pill" id="dash-status">⏳ Pending</div>
+        <div class="warn-box" id="dash-warn" style="display:none">⚠️ ₹50 भुगतान बाकी — UPI: sitamarhi@upi</div>
+      </div>
+      <div class="stats-row">
+        <div class="stat"><div class="stat-num" id="dash-prod-count">0</div><div class="stat-lbl">Products</div></div>
+        <div class="stat"><div class="stat-num">0</div><div class="stat-lbl">आज ऑर्डर</div></div>
+        <div class="stat"><div class="stat-num">₹0</div><div class="stat-lbl">कमाई</div></div>
+      </div>
+      <div class="form-card">
+        <div class="form-title">➕ नया सामान जोड़ें</div>
+        <div class="emoji-picker" id="emoji-picker">
+          <span class="emoji-opt selected" onclick="selectEmoji(this,'🛒')">🛒</span>
+          <span class="emoji-opt" onclick="selectEmoji(this,'🥦')">🥦</span>
+          <span class="emoji-opt" onclick="selectEmoji(this,'🍚')">🍚</span>
+          <span class="emoji-opt" onclick="selectEmoji(this,'👗')">👗</span>
+          <span class="emoji-opt" onclick="selectEmoji(this,'📱')">📱</span>
+          <span class="emoji-opt" onclick="selectEmoji(this,'💊')">💊</span>
+          <span class="emoji-opt" onclick="selectEmoji(this,'🍬')">🍬</span>
+          <span class="emoji-opt" onclick="selectEmoji(this,'🧴')">🧴</span>
+          <span class="emoji-opt" onclick="selectEmoji(this,'🥛')">🥛</span>
+          <span class="emoji-opt" onclick="selectEmoji(this,'🔧')">🔧</span>
+        </div>
+        <div class="inp-grp"><label>सामान का नाम</label><input id="prod-name" placeholder="जैसे: Tata Salt 1kg"></div>
+        <div class="inp-grp"><label>कीमत (₹)</label><input id="prod-price" type="number" placeholder="जैसे: 28"></div>
+        <button class="sub-btn" onclick="addProduct()">➕ सामान जोड़ें</button>
+      </div>
+      <div class="form-card">
+        <div class="form-title">📦 मेरे सामान</div>
+        <div id="my-products-list"></div>
+      </div>
+      <button class="sub-btn" style="background:#f0f0f0;color:#666;margin-top:8px" onclick="vendorLogout()">🚪 Logout</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ADMIN PAGE ═══ -->
+<div class="page" id="admin-page">
+  <!-- Admin Login -->
+  <div id="admin-login-section">
+    <div class="page-inner">
+      <button class="back-btn" onclick="showPage('home')">← वापस जाएं</button>
+      <div class="auth-card">
+        <div class="auth-title" style="color:#1a237e">🔐 Admin Login</div>
+        <div class="auth-sub">Sitamarhi SuperMart Control Panel</div>
+        <div class="inp-grp"><label>Username</label><input id="adm-user" placeholder="admin"></div>
+        <div class="inp-grp"><label>Password</label><input id="adm-pass" type="password" placeholder="admin123"></div>
+        <button class="sub-btn" style="background:linear-gradient(135deg,#1a237e,#283593)" onclick="adminLogin()">🔑 Login</button>
+      </div>
+    </div>
+  </div>
+  <!-- Admin Dashboard -->
+  <div id="admin-dash-section" style="display:none">
+    <div class="admin-topbar">
+      <div class="admin-topbar-title">⚡ Admin Panel</div>
+      <button onclick="adminLogout()" style="background:rgba(255,255,255,0.2);border:none;color:white;padding:6px 12px;border-radius:10px;cursor:pointer;font-size:12px;font-weight:700">Logout</button>
+    </div>
+    <div class="page-inner" style="padding-top:12px">
+      <div class="admin-tabs">
+        <button class="admin-tab active" id="tab-btn-dashboard" onclick="switchAdminTab('dashboard')">📊 Dashboard</button>
+        <button class="admin-tab" id="tab-btn-vendors" onclick="switchAdminTab('vendors')">🏪 दुकानें</button>
+        <button class="admin-tab" id="tab-btn-addshop" onclick="switchAdminTab('addshop')">➕ जोड़ें</button>
+        <button class="admin-tab" id="tab-btn-design" onclick="switchAdminTab('design')">🎨 Design</button>
+      </div>
+      <!-- Dashboard Tab -->
+      <div id="adm-tab-dashboard">
+        <div class="big-stats" id="big-stats-grid"></div>
+        <div class="form-card">
+          <div class="form-title">⏳ Pending Approval</div>
+          <div id="pending-list"></div>
+        </div>
+      </div>
+      <!-- Vendors Tab -->
+      <div id="adm-tab-vendors" style="display:none">
+        <div class="form-title" style="padding:0 0 10px">सभी दुकानदार</div>
+        <div id="all-vendors-list"></div>
+      </div>
+      <!-- Add Shop Tab -->
+      <div id="adm-tab-addshop" style="display:none">
+        <div class="form-card">
+          <div class="form-title">➕ Admin से दुकान जोड़ें (Free)</div>
+          <div class="inp-grp"><label>दुकान का नाम</label><input id="adm-shopname" placeholder="दुकान का नाम"></div>
+          <div class="inp-grp"><label>मालिक का नाम</label><input id="adm-owner" placeholder="मालिक का नाम"></div>
+          <div class="inp-grp"><label>मोबाइल</label><input id="adm-phone" type="tel" placeholder="मोबाइल नंबर"></div>
+          <div class="inp-grp"><label>इलाका</label>
+            <select id="adm-area">
+              <option value="">-- चुनें --</option>
+              <option>Mehsaul Chowk</option><option>Azad Chowk</option>
+              <option>Station Road</option><option>Riga Road</option>
+              <option>Dumra Road</option><option>Bypass Road</option>
+            </select>
+          </div>
+          <div class="inp-grp"><label>Category</label>
+            <select id="adm-cat">
+              <option value="">-- चुनें --</option>
+              <option>Kirana</option><option>Electronics</option><option>Fashion</option>
+              <option>Mithai</option><option>Medicine</option><option>Vegetables</option>
+            </select>
+          </div>
+          <button class="sub-btn" style="background:linear-gradient(135deg,#1a237e,#283593)" onclick="adminAddShop()">✅ दुकान जोड़ें</button>
+        </div>
+      </div>
+      <!-- Design Tab -->
+      <div id="adm-tab-design" style="display:none">
+        <div class="form-card">
+          <div class="form-title">🎨 App Theme बदलें</div>
+          <div class="theme-grid" id="theme-grid"></div>
+        </div>
+        <div class="form-card">
+          <div class="form-title">🖼️ Banner Text बदलें</div>
+          <div class="inp-grp"><label>Banner Heading</label><input id="banner-input" placeholder="जैसे: 🎉 दीपावली सेल!"></div>
+          <div class="inp-grp"><label>Sub Text</label><input id="banner-sub-input" placeholder="जैसे: सभी दुकानों पर छूट"></div>
+          <button class="sub-btn" style="background:linear-gradient(135deg,#1a237e,#283593)" onclick="saveBanner()">💾 Save करें</button>
+        </div>
+        <div class="form-card">
+          <div class="form-title">⚙️ App का नाम</div>
+          <div class="inp-grp"><label>App Name</label><input id="app-name-input" value="Sitamarhi SuperMart"></div>
+          <button class="sub-btn" style="background:linear-gradient(135deg,#1a237e,#283593)" onclick="saveAppName()">💾 Save करें</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══ DATA ═══
+var vendors = [
+  {id:1,name:"Ramesh Kirana Store",owner:"Ramesh Gupta",phone:"9801234567",area:"Mehsaul Chowk",cat:"Kirana",status:"active",paid:true,products:[{id:1,name:"Tata Salt 1kg",price:28,emoji:"🧂"},{id:2,name:"Basmati Chawal 5kg",price:350,emoji:"🍚"}]},
+  {id:2,name:"Azad Electronics",owner:"Sunil Kumar",phone:"9812345678",area:"Azad Chowk",cat:"Electronics",status:"active",paid:true,products:[{id:3,name:"Boat Earphones",price:599,emoji:"🎧"},{id:4,name:"Mobile Cover",price:99,emoji:"📱"}]},
+  {id:3,name:"Singh Sweets",owner:"Mohan Singh",phone:"9834567890",area:"Station Road",cat:"Mithai",status:"active",paid:true,products:[{id:5,name:"Gulab Jamun 500g",price:120,emoji:"🍮"},{id:6,name:"Laddu 500g",price:180,emoji:"🟡"}]},
+  {id:4,name:"Priya Fashion House",owner:"Priya Devi",phone:"9823456789",area:"Riga Road",cat:"Fashion",status:"pending",paid:false,products:[{id:7,name:"Cotton Saree",price:850,emoji:"👘"}]},
+];
+var currentVendor=null, currentAdminTab='dashboard', selectedEmoji='🛒', currentCat='All';
+var themes=[
+  {id:'saffron',bg:'linear-gradient(135deg,#ff6b35,#ff9800)',label:'🟠'},
+  {id:'green',bg:'linear-gradient(135deg,#1b5e20,#4caf50)',label:'🟢'},
+  {id:'blue',bg:'linear-gradient(135deg,#0d47a1,#1976d2)',label:'🔵'},
+  {id:'red',bg:'linear-gradient(135deg,#b71c1c,#ef5350)',label:'🔴'},
+  {id:'purple',bg:'linear-gradient(135deg,#6a1b9a,#ab47bc)',label:'🟣'},
+  {id:'gold',bg:'linear-gradient(135deg,#e65100,#ffd600)',label:'🌟'},
+  {id:'teal',bg:'linear-gradient(135deg,#00695c,#26a69a)',label:'💚'},
+  {id:'pink',bg:'linear-gradient(135deg,#880e4f,#e91e63)',label:'💗'},
+  {id:'dark',bg:'linear-gradient(135deg,#212121,#424242)',label:'⚫'},
+  {id:'indigo',bg:'linear-gradient(135deg,#283593,#5c6bc0)',label:'💙'},
+];
+var currentTheme=themes[0];
+
+// ═══ PAGES ═══
+function showPage(p){
+  document.getElementById('home-page').style.display='none';
+  document.getElementById('vendor-page').classList.remove('show');
+  document.getElementById('admin-page').classList.remove('show');
+  if(p==='home') document.getElementById('home-page').style.display='block';
+  else document.getElementById(p).classList.add('show');
+}
+function showSection(id){
+  ['vendor-login-section','vendor-register-section','vendor-dash-section'].forEach(s=>{
+    var el=document.getElementById(s);
+    if(el) el.style.display=s===id?'block':'none';
+  });
+}
+
+// ═══ TOAST ═══
+function showToast(msg){
+  var t=document.createElement('div'); t.className='toast'; t.textContent=msg;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),2500);
+}
+
+// ═══ SHOP GRID ═══
+var catEmoji={Kirana:'🛒',Electronics:'⚡',Fashion:'👗',Mithai:'🍬',Medicine:'💊',Vegetables:'🥦',Furniture:'🪑',Salon:'✂️'};
+function renderShops(){
+  var q=document.getElementById('search-input').value.toLowerCase();
+  var list=vendors.filter(v=>v.status==='active'&&(currentCat==='All'||v.cat===currentCat)&&(v.name.toLowerCase().includes(q)||v.area.toLowerCase().includes(q)));
+  var g=document.getElementById('shop-grid');
+  document.getElementById('shop-count-badge').textContent='🏪 '+vendors.filter(v=>v.status==='active').length+' दुकानें LIVE';
+  if(!list.length){g.innerHTML='<div class="empty" style="grid-column:span 2"><div class="empty-icon">🔍</div><p>कोई दुकान नहीं मिली</p></div>';return;}
+  g.innerHTML=list.map(s=>`<div class="shop-card" onclick="openShop(${s.id})">
+    <div class="shop-img">${catEmoji[s.cat]||'🏪'}</div>
+    <div class="shop-info">
+      <div class="shop-name">${s.name}</div>
+      <div class="shop-area">📍 ${s.area}</div>
+      <span class="open-badge">🟢 खुला है</span>
+    </div>
+  </div>`).join('');
+}
+function filterShops(){renderShops();}
+function filterCat(c){
+  currentCat=c;
+  document.querySelectorAll('.cat-icon').forEach(el=>{el.classList.remove('active');el.style.background='#f0f0f0';});
+  document.querySelectorAll('.cat-label').forEach(el=>{el.classList.remove('active');});
+  var el=document.getElementById('cat-'+c);
+  if(el){el.classList.add('active');el.style.background=currentTheme.bg;}
+  renderShops();
+}
+
+// ═══ MODAL ═══
+function openShop(id){
+  var s=vendors.find(v=>v.id===id); if(!s) return;
+  document.getElementById('modal-shop-name').textContent=s.name;
+  document.getElementById('modal-shop-info').textContent='📍 '+s.area+' · '+s.cat;
+  document.getElementById('modal-call-btn').onclick=()=>{window.location='tel:'+s.phone;};
+  var pl=document.getElementById('modal-products');
+  if(!s.products.length){pl.innerHTML='<div class="empty"><div class="empty-icon">📦</div><p>अभी कोई सामान नहीं जोड़ा</p></div>';return;}
+  pl.innerHTML=s.products.map(p=>`<div class="prod-item">
+    <div class="prod-left"><span class="prod-emoji">${p.emoji}</span><span class="prod-name">${p.name}</span></div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <span class="prod-price">₹${p.price}</span>
+      <button class="add-btn" onclick="showToast('🛒 ${p.name} cart में जोड़ा!')">Add</button>
+    </div>
+  </div>`).join('');
+  document.getElementById('shop-modal').classList.add('show');
+}
+function closeModal(){document.getElementById('shop-modal').classList.remove('show');}
+
+// ═══ VENDOR ═══
+function vendorLogin(){
+  var ph=document.getElementById('login-phone').value.trim();
+  var v=vendors.find(x=>x.phone===ph);
+  if(v){currentVendor=v;loadVendorDash();showSection('vendor-dash-section');showToast('🎉 Welcome '+v.owner+'!');}
+  else showToast('❌ नंबर नहीं मिला, पहले रजिस्टर करें');
+}
+function vendorRegister(){
+  var n=document.getElementById('reg-shopname').value.trim();
+  var o=document.getElementById('reg-owner').value.trim();
+  var p=document.getElementById('reg-phone').value.trim();
+  var a=document.getElementById('reg-area').value;
+  var c=document.getElementById('reg-cat').value;
+  if(!n||!o||!p||!a||!c){showToast('⚠️ सभी जानकारी भरें!');return;}
+  if(p.length!==10){showToast('⚠️ 10 अंक का नंबर डालें');return;}
+  var nv={id:Date.now(),name:n,owner:o,phone:p,area:a,cat:c,status:'pending',paid:false,products:[]};
+  vendors.push(nv); currentVendor=nv;
+  loadVendorDash(); showSection('vendor-dash-section');
+  showToast('✅ रजिस्ट्रेशन हो गया! Admin approval का इंतजार करें');
+}
+function loadVendorDash(){
+  var v=vendors.find(x=>x.id===currentVendor.id)||currentVendor;
+  document.getElementById('dash-shop-name').textContent=v.name;
+  document.getElementById('dash-owner-info').textContent=v.owner+' · '+v.area;
+  var sp=document.getElementById('dash-status');
+  sp.className='status-pill '+(v.status==='active'?'status-active':v.status==='pending'?'status-pending':'status-inactive');
+  sp.textContent=v.status==='active'?'✅ LIVE - दुकान चालू है':v.status==='pending'?'⏳ Admin Approval का इंतजार':'⏸️ Deactivated';
+  document.getElementById('dash-warn').style.display=v.paid?'none':'block';
+  document.getElementById('dash-prod-count').textContent=v.products.length;
+  renderMyProducts(v);
+}
+function renderMyProducts(v){
+  var el=document.getElementById('my-products-list');
+  if(!v.products.length){el.innerHTML='<div style="text-align:center;color:#aaa;padding:16px;font-size:13px">अभी कोई सामान नहीं जोड़ा</div>';return;}
+  el.innerHTML=v.products.map(p=>`<div class="prod-item">
+    <div class="prod-left"><span class="prod-emoji">${p.emoji}</span><span class="prod-name">${p.name}</span></div>
+    <span class="prod-price">₹${p.price}</span>
+  </div>`).join('');
+}
+function selectEmoji(el,em){selectedEmoji=em;document.querySelectorAll('.emoji-opt').forEach(e=>e.classList.remove('selected'));el.classList.add('selected');}
+function addProduct(){
+  var n=document.getElementById('prod-name').value.trim();
+  var p=document.getElementById('prod-price').value;
+  if(!n||!p){showToast('⚠️ नाम और कीमत डालें!');return;}
+  var prod={id:Date.now(),name:n,price:parseInt(p),emoji:selectedEmoji};
+  var idx=vendors.findIndex(v=>v.id===currentVendor.id);
+  if(idx>-1) vendors[idx].products.push(prod);
+  currentVendor=vendors[idx];
+  document.getElementById('prod-name').value=''; document.getElementById('prod-price').value='';
+  loadVendorDash(); renderShops(); showToast('✅ '+n+' जोड़ा गया!');
+}
+function vendorLogout(){currentVendor=null;showSection('vendor-login-section');showPage('home');showToast('👋 Logout हो गए!');}
+
+// ═══ ADMIN ═══
+function adminLogin(){
+  var u=document.getElementById('adm-user').value;
+  var p=document.getElementById('adm-pass').value;
+  if(u==='admin'&&p==='admin123'){
+    document.getElementById('admin-login-section').style.display='none';
+    document.getElementById('admin-dash-section').style.display='block';
+    loadAdminDash(); buildThemeGrid();
+    showToast('🎉 Welcome Admin!');
+  } else showToast('❌ गलत Username या Password');
+}
+function adminLogout(){
+  document.getElementById('admin-login-section').style.display='block';
+  document.getElementById('admin-dash-section').style.display='none';
+  showPage('home');
+}
+function switchAdminTab(t){
+  currentAdminTab=t;
+  ['dashboard','vendors','addshop','design'].forEach(tab=>{
+    document.getElementById('adm-tab-'+tab).style.display=tab===t?'block':'none';
+    document.getElementById('tab-btn-'+tab).classList.toggle('active',tab===t);
+  });
+  if(t==='dashboard') loadAdminDash();
+  if(t==='vendors') loadAllVendors();
+}
+function loadAdminDash(){
+  var total=vendors.length, active=vendors.filter(v=>v.status==='active').length;
+  var pending=vendors.filter(v=>v.status==='pending').length, revenue=vendors.filter(v=>v.paid).length*50;
+  document.getElementById('big-stats-grid').innerHTML=`
+    <div class="big-stat"><div class="big-stat-num" style="color:#ff6b35">${total}</div><div class="big-stat-lbl">🏪 कुल दुकानें</div></div>
+    <div class="big-stat"><div class="big-stat-num" style="color:#2e7d32">${active}</div><div class="big-stat-lbl">✅ Active</div></div>
+    <div class="big-stat"><div class="big-stat-num" style="color:#e65100">${pending}</div><div class="big-stat-lbl">⏳ Pending</div></div>
+    <div class="big-stat"><div class="big-stat-num" style="color:#1565c0">₹${revenue}</div><div class="big-stat-lbl">💰 कमाई</div></div>`;
+  var pendList=vendors.filter(v=>v.status==='pending');
+  document.getElementById('pending-list').innerHTML=pendList.length?pendList.map(v=>`
+    <div class="vendor-row">
+      <div class="vendor-row-name">${v.name}</div>
+      <div class="vendor-row-info">${v.owner} · ${v.phone} · ${v.area}</div>
+      <div class="row-btns">
+        <button class="rbtn rbtn-green" onclick="toggleStatus(${v.id},'active')">✅ Approve</button>
+        <button class="rbtn rbtn-gray" onclick="deleteVendor(${v.id})">🗑️ Delete</button>
+      </div>
+    </div>`).join(''):'<div style="text-align:center;color:#aaa;padding:16px;font-size:13px">कोई pending नहीं है</div>';
+}
+function loadAllVendors(){
+  document.getElementById('all-vendors-list').innerHTML=vendors.map(v=>`
+    <div class="vendor-row">
+      <div class="vendor-row-name">${v.name}</div>
+      <div class="vendor-row-info">${v.owner} · ${v.phone} · ${v.area} · ${v.cat}</div>
+      <div class="vendor-row-info" style="margin-top:4px">
+        <span class="status-pill ${v.status==='active'?'status-active':v.status==='pending'?'status-pending':'status-inactive'}" style="font-size:11px">
+          ${v.status==='active'?'✅ Active':v.status==='pending'?'⏳ Pending':'⏸️ Inactive'}
+        </span>
+        <span style="margin-left:8px;font-size:12px">${v.paid?'💚 ₹50 paid':'❌ बाकी'}</span>
+      </div>
+      <div class="row-btns">
+        ${v.status!=='active'?`<button class="rbtn rbtn-green" onclick="toggleStatus(${v.id},'active')">Activate</button>`:''}
+        ${v.status==='active'?`<button class="rbtn rbtn-red" onclick="toggleStatus(${v.id},'inactive')">Deactivate</button>`:''}
+        <button class="rbtn rbtn-gray" onclick="deleteVendor(${v.id})">🗑️ Delete</button>
+      </div>
+    </div>`).join('');
+}
+function toggleStatus(id,status){
+  var idx=vendors.findIndex(v=>v.id===id);
+  if(idx>-1) vendors[idx].status=status;
+  loadAdminDash(); loadAllVendors(); renderShops();
+  showToast(status==='active'?'✅ दुकान Active कर दी!':'⏸️ दुकान Deactivate कर दी!');
+}
+function deleteVendor(id){vendors=vendors.filter(v=>v.id!==id);loadAdminDash();loadAllVendors();renderShops();showToast('🗑️ दुकान हटा दी गई!');}
+function adminAddShop(){
+  var n=document.getElementById('adm-shopname').value.trim();
+  var o=document.getElementById('adm-owner').value.trim();
+  var p=document.getElementById('adm-phone').value.trim();
+  var a=document.getElementById('adm-area').value;
+  var c=document.getElementById('adm-cat').value;
+  if(!n||!o||!p||!a||!c){showToast('⚠️ सभी जानकारी भरें!');return;}
+  vendors.push({id:Date.now(),name:n,owner:o,phone:p,area:a,cat:c,status:'active',paid:true,products:[]});
+  ['adm-shopname','adm-owner','adm-phone'].forEach(id=>document.getElementById(id).value='');
+  renderShops(); showToast('✅ दुकान सफलतापूर्वक जोड़ दी गई!');
+}
+
+// ═══ THEME ═══
+function buildThemeGrid(){
+  document.getElementById('theme-grid').innerHTML=themes.map(t=>`
+    <div class="theme-swatch ${currentTheme.id===t.id?'sel':''}" style="background:${t.bg}" onclick="applyTheme('${t.id}')">${currentTheme.id===t.id?'✓':t.label}</div>
+  `).join('');
+}
+function applyTheme(id){
+  currentTheme=themes.find(t=>t.id===id);
+  document.querySelector('.nav').style.background=currentTheme.bg;
+  document.querySelector('.banner').style.background=currentTheme.bg;
+  document.querySelectorAll('.sub-btn').forEach(b=>b.style.background=currentTheme.bg);
+  buildThemeGrid(); showToast('🎨 Theme बदल गई!');
+}
+function saveBanner(){
+  var t=document.getElementById('banner-input').value;
+  var s=document.getElementById('banner-sub-input').value;
+  if(t) document.getElementById('banner-text').textContent=t;
+  if(s) document.getElementById('banner-sub').textContent=s;
+  showToast('🖼️ Banner बदल गया!');
+}
+function saveAppName(){
+  var n=document.getElementById('app-name-input').value.trim();
+  if(n){document.querySelector('.nav-logo').textContent='🛍️ '+n;showToast('✅ App नाम बदल गया!');}
+}
+
+// ═══ INIT ═══
+renderShops();
+</script>
+</body>
+</html>
